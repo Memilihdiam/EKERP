@@ -39,6 +39,25 @@ exports.findAllClients = async (req, res) => {
     }
 }
 
+exports.findClientPic = async (req, res) => {
+    const { id } = req.params;
+    try{
+        const { pic } = await service.getClientPic(id);
+
+        res.status(httpStatus.ok).json({
+            success: true,
+            message: 'Successfuly Fetch Data',
+            pic
+        })
+    }catch(err){
+        console.log('Error while fetch client pic data, ', err);
+        return res.status(err.statusCode || httpStatus.internalServerError).json({
+            success: false,
+            message: err.message || 'Internal Server Error'
+        })
+    }
+}
+
 exports.findAllIndustries = async (req, res) => {
     try{
         const { industries } = await service.getIndustries();

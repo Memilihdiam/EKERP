@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects</title>
+    <link rel="shortcut icon" href="/assets/images/company_icon.ico" type="image/x-icon">
+    <link href="/assets/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/assets/bootstrap/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        #budget-display{
+            max-height:400px;
+            overflow-y:scroll;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="d-flex">
+        <div id="sidebar-display"></div>
+        <div class="flex-grow-1">
+            <div id="header-display"></div>
+            <main class="d-flex justify-content-center">
+                <div class="shadow-sm p-2 m-3">
+                    <h3 class="fw-bold fs-2">Add Projects</h3>
+                    <hr>
+                    <form id="add-project">
+                        <div class="d-flex">
+                            <div class="m-2">
+                                <div class="row g-3 m-3">
+                                    <div class="col-12">
+                                        <label for="">Project Name</label>
+                                        <input type="text" class="form-control" id="project-name-input" placeholder="Project Name">
+                                    </div>
+                                </div>
+                                <div class="row g-3 m-3">
+                                    <div class="col-6">
+                                        <label for="">Client</label>
+                                        <select class="form-control" id="client-id-input"></select>
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="">Client Contact</label>
+                                        <select class="form-control" id="client-pic-input">
+                                            <option value="">SELECT PIC</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row g-3 m-3">
+                                    <div class="col-6">
+                                        <label for="">Start Date</label>
+                                        <input type="date" class="form-control" id="start-date-input" placeholder="Start Date">
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="">End Date</label>
+                                        <input type="date" class="form-control" id="end-date-input" placeholder="End Date">
+                                    </div>
+                                </div>
+                                <div class="row g-3 m-3">
+                                    <div class="col-6">
+                                        <label for="">Contract Value</label>
+                                        <input type="number" class="form-control" id="contract-value-input" placeholder="Contract Value">
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="">Status</label>
+                                        <select class="form-control" id="status-input">
+                                            <option value="">SELECT STATUS</option>
+                                            <option value="DRAFT">Draft</option>
+                                            <option value="ON_RUNING">On Running</option>
+                                            <option value="COMPLETED">Completed</option>
+                                            <option value="CANCELLED">Cancelled</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row g-3 m-3">
+                                    <div class="col-12 d-flex justify-content-end">
+                                        <button type="button" class="btn btn-success" id="add-budget">Add Budget</button>
+                                    </div>
+                                </div>
+                                <div id="budget-display"></div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-center">
+                            <button type="submit" class="btn btn-primary">Add Projects</button>
+                        </div>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script type="module" src="/assets/js/shared/auth.js"></script>
+    <script type="module" src="/assets/js/layout/sidebar.js"></script>
+    <script type="module" src="/assets/js/layout/nav.js"></script>
+    <script type="module" src="/assets/js/modules/projects/managements/project.add.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="/assets/bootstrap/js/bootstrap.min.js"></script>
+</body>
+</html>

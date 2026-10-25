@@ -37,3 +37,26 @@ exports.getProjectDetail = async (req, res) => {
         })
     }
 }
+
+exports.addProjects = async (req, res) => {
+    const { id } = req.user;
+    const { projectData, projectBudgetData } = req.body;
+    try{
+        if(!projectData.internal_pic){
+            projectData.internal_pic = id;
+        }
+
+
+        await service.addProjects(projectData, projectBudgetData);
+        res.status(httpStatus.created).json({
+            success: true,
+            message: 'Successfuly Created Data'
+        })
+    }catch(err){
+        console.log('Error while created data, ', err);
+        return res.status(err.statusCode || httpStatus.internalServerError).json({
+            success: false,
+            message: err.message || 'Internal Server Error'
+        })
+    }
+}

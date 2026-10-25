@@ -30,6 +30,7 @@ export const apiEndpoints = {
 
     // === PROJECT MANAGEMENTS ===
     // === Project ===
+    addProject: '/api/projects/add',
     allProject: '/api/projects',
     detailProject: (id) => `/api/projects/${id}`,
     
@@ -37,6 +38,7 @@ export const apiEndpoints = {
     // === Client ===
     clients: '/api/clients',
     detailClient: (id) => `/api/clients/${id}`,
+    clientPic: (id) => `/api/clients/pic/${id}`,
     addPic: '/api/clients/pic',
     industries: '/api/clients/industry',
     

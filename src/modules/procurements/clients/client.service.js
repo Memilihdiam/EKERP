@@ -59,6 +59,26 @@ exports.getAllClients = async () => {
     }
 }
 
+exports.getClientPic = async (client_id) => {
+    const cachedKey = `client-pic:${client_id}`;
+    const cachedEx = 3600;
+
+    const cacheData = await redisClient.get(cachedKey);
+    if(cacheData){
+        return { pic: JSON.parse(cacheData) };
+    }
+
+    const pic = await repository.findPicClient(client_id);
+    if(pic.length === 0){
+        const error = new Error("PIC Not Found In This Client");
+        error.statusCode = httpStatus.notFound;
+        throw error;
+    }
+
+    await redisClient.set(cachedKey, JSON.stringify(pic), 'EX', cachedEx);
+    return { pic };
+}
+
 exports.getIndustries = async () => {
     const cachedKey = 'all-industries';
     const cachedEx = 3600;

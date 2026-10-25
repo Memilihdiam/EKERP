@@ -4,6 +4,12 @@ function employeeCode(department_code, year, sequence){
     return `${department_code}${codeYear}${sequencePadded}`
 }
 
+function projectCodeGenerator(month, year, sequence){
+    const sequencePadded = String(sequence).padStart(3, '0');
+    const codeYear = year - 2000;
+    return `PJT-${codeYear}${month}${sequencePadded}`;
+}
+
 const letterCode = async (letter_code, month, year, sequence) => {
     const nextSequenceNumber = sequence + 1;
     const sequencePadded = String(nextSequenceNumber).padStart(3, '0');
@@ -13,4 +19,4 @@ const letterCode = async (letter_code, month, year, sequence) => {
     return `${sequencePadded}/${letter_code}/${romMonth}-${year}`;
 }
 
-module.exports = {letterCode, employeeCode};
+module.exports = {letterCode, employeeCode, projectCodeGenerator};

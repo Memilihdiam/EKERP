@@ -156,7 +156,6 @@ exports.addInvoice = async (invoiceData, invoiceItems = []) => {
 
             previousRemainPayment = total.grand_total;
         } else {
-            console.log('Not Root')
             // ==========================================
             // ALUR 2: TERMIN LANJUTAN (TERMIN 2, 3, DST.)
             // ==========================================
@@ -169,7 +168,6 @@ exports.addInvoice = async (invoiceData, invoiceItems = []) => {
                 throw error;
             }
 
-            console.log('1')
             // Ambil termin terakhir dari kelompok ini
             const lastTermin = await repository.getLastTerminByGroup(invoiceData.termin_group_id, connection);
 
@@ -185,7 +183,6 @@ exports.addInvoice = async (invoiceData, invoiceItems = []) => {
                 previousRemainPayment = rootInvoice.grand_total;
             }
 
-            console.log('2')
             // HERITANCE
             finalInvoiceData = {
                 created_by: invoiceData.created_by,
@@ -218,7 +215,6 @@ exports.addInvoice = async (invoiceData, invoiceItems = []) => {
             };
         }
 
-        console.log('3')
         // Generate Nomor Invoice Unik
         const sequence = await letterService.letterSequence(type, month, year, connection);
         if (!finalInvoiceData.invoice_number) {
@@ -226,11 +222,9 @@ exports.addInvoice = async (invoiceData, invoiceItems = []) => {
             finalInvoiceData.invoice_number = await letterCode(code, month, year, sequence);
         }
 
-        console.log('4')
         // Simpan Record Invoice Baru
         const newInvId = await repository.addInvoices(finalInvoiceData, connection);
 
-        console.log('5')
         // Hanya masukkan rincian item jika ini Root Invoice (Termin 1)
         if (isRootInvoice) {
             const calculatedTotal = calculatePurchaseOrderTotals({
@@ -241,12 +235,10 @@ exports.addInvoice = async (invoiceData, invoiceItems = []) => {
             await repository.addItems(newInvId, calculatedTotal.items, connection);
         }
 
-        console.log('6')
         // Hitung sisa tagihan dan catat ke invoice_termins
         const remain = remainTermin(invoiceData.termin_payment, previousRemainPayment);
         await repository.addTermin(newInvId, currentTerminNumber, invoiceData.termin_payment, remain, connection);
         
-        console.log('7')
         // Update nomor urut surat
         await letterService.addSequence(type, month, year, sequence + 1, connection);
 
