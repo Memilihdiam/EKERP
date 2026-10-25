@@ -290,9 +290,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
 
                 <div class="row m-2">
-                    <div class="col-12">
+                    <div class="col-6">
                         <label>Grand Total</label>
                         <input type="number" class="form-control" id="grand-total" placeholder="Grand Total" readonly required>
+                    </div>
+                    <div class="col-6">
+                        <label>Currency</label>
+                        <select class="form-control" id="currency" min="0" step="any" required>
+                            <option value="">Currency</option>
+                            <option value="USD">Dollar US</option>
+                            <option value="HKD">Dollar Hongkong</option>
+                            <option value="SGD">Dollar Singapura</option>
+                            <option value="IDR">Rupiah Indonesia</option>
+                            <option value="CNY">Renminbi Tiongkok</option>
+                        </select>
                     </div>
                 </div>
 
@@ -343,6 +354,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const shippingCost = document.getElementById('shipping-cost');
         const discountAmount = document.getElementById('discount-amount');
         const grandTotal = document.getElementById('grand-total');
+        const currency = document.getElementById('currency');
 
         const terminPayment = document.getElementById('termin-payment');
 
@@ -442,6 +454,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 shipping_cost: shippingCost.value,
                 discount_amount: discountAmount.value,
                 payment_status: paymentStatus.value,
+                currency: currency.value,
                 status: status.value,
                 receiver_name: client.company_name,
                 receiver_address: client.address,
@@ -577,7 +590,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 invoiceData,
                 invoiceItems: items
             }
-            console.log(payload);
 
             try{
                 const response = await post(apiEndpoints.invoices, payload);

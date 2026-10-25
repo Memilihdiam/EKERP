@@ -371,6 +371,7 @@ CREATE TABLE invoices (
     tax_amount BIGINT DEFAULT 0,
     discount_amount BIGINT DEFAULT 0,
     grand_total BIGINT NOT NULL,
+    currency VARCHAR(5) NOT NULL,
     
     payment_status ENUM('UNPAID', 'PARTIAL', 'PAID') DEFAULT 'UNPAID',
     status ENUM('DRAFT', 'SENT', 'CANCELLED', 'DORMANT') DEFAULT 'DRAFT',
@@ -820,6 +821,7 @@ CREATE TABLE purchase_orders (
     tax_amount BIGINT DEFAULT 0,
     shipping_cost BIGINT DEFAULT 0,
     grand_total BIGINT NOT NULL,
+    currency VARCHAR(5) NOT NULL,
     
     status ENUM('DRAFT', 'SEND_TO_VENDOR', 'ON_DELIVERY', 'COMPLETED', 'CANCELLED') DEFAULT 'Draft',
     payment_status ENUM('Unpaid', 'Partial', 'Paid') DEFAULT 'Unpaid',
@@ -1181,6 +1183,7 @@ CREATE TABLE client_quotations (
     tax_amount DECIMAL(18,2) NOT NULL DEFAULT 0,
     shipping_cost DECIMAL(18,2) NOT NULL DEFAULT 0,
     grand_total DECIMAL(18,2) NOT NULL DEFAULT 0,
+    currency VARCHAR(5) NOT NULL,
 
     payment_terms TEXT,
     delivery_terms TEXT,
@@ -1701,7 +1704,11 @@ CREATE TABLE projects (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     project_code VARCHAR(50) NOT NULL UNIQUE,
     project_name VARCHAR(200) NOT NULL,
+
+    internal_pic BIGINT NOT NULL,
     client_id BIGINT NOT NULL,
+    client_pic BIGINT NOT NULL,
+
     start_date DATE NOT NULL,
     end_date DATE NOT NULL,
     contract_value DECIMAL(18, 2) NOT NULL,
@@ -1709,6 +1716,8 @@ CREATE TABLE projects (
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT fk_client_id FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE RESTRICT,
+    CONSTRAINT fk_employee_id FOREIGN KEY (internal_pic) REFERENCES employees(id) ON DELETE RESTRICT,
+    CONSTRAINT fk_client_pic FOREIGN KEY (client_pic) REFERENCES client_contacts(id) ON DELETE RESTRICT,
     CONSTRAINT fk_project_status FOREIGN KEY (status_id) REFERENCES project_statuses (id) ON DELETE CASCADE
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ```

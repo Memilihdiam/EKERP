@@ -99,7 +99,7 @@ exports.addInvoices = async (invoiceData, connection = pool) => {
         created_by, title, invoice_number, source_id, source_type, client_id, vendor_id, 
         receiver_name, receiver_address, receiver_phone, receiver_email, sender_name, 
         sender_address, sender_phone, sender_email, issue_date, due_date, subtotal, 
-        tax_amount, shipping_cost, discount_amount, grand_total, payment_status, status, termin_group_id, 
+        tax_amount, shipping_cost, discount_amount, grand_total, currency, payment_status, status, termin_group_id, 
         origin_id, previous_id 
     } = invoiceData;
 
@@ -108,15 +108,15 @@ exports.addInvoices = async (invoiceData, connection = pool) => {
             created_by, title, invoice_number, source_id, source_type, client_id, vendor_id, 
             receiver_name, receiver_address, receiver_phone, receiver_email, sender_name, 
             sender_address, sender_phone, sender_email, issue_date, due_date, subtotal, 
-            tax_amount, shipping_cost, discount_amount, grand_total, payment_status, status, termin_group_id, 
+            tax_amount, shipping_cost, discount_amount, grand_total, currency, payment_status, status, termin_group_id, 
             origin_id, previous_id
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `;
     const [rows] = await connection.execute(query, [
         created_by, title, invoice_number, source_id, source_type, client_id ?? null, 
         vendor_id ?? null, receiver_name, receiver_address, receiver_phone, receiver_email, 
         sender_name, sender_address, sender_phone, sender_email, issue_date, due_date, 
-        subtotal, tax_amount, shipping_cost, discount_amount, grand_total, payment_status, status, 
+        subtotal, tax_amount, shipping_cost, discount_amount, grand_total, currency, payment_status, status, 
         termin_group_id ?? null, origin_id ?? null, previous_id ?? null
     ]);
     

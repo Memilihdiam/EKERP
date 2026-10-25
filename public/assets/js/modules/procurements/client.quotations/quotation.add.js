@@ -74,14 +74,10 @@ document.addEventListener("DOMContentLoaded", () => {
         div.innerHTML = `
             <div class="d-flex justify-content-between align-items-center mt-2">
                 <label>Item ${no++}</label>
-                <button type="button" class="btn btn-sm btn-danger remove-item">
-                    Remove
-                </button>
+                <button type="button" class="btn btn-sm btn-danger remove-item">Remove</button>
             </div>
 
-            <input type="hidden"
-                   class="rfq-item-id"
-                   value="${escapeHtml(rfqItemId)}">
+            <input type="hidden" class="rfq-item-id" value="${escapeHtml(rfqItemId)}">
 
             <div class="row">
                 <div class="col-md-12">
@@ -95,34 +91,19 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="row mt-2">
                 <div class="col-md-6">
                     <label>Description</label>
-                    <input
-                        type="text"
-                        class="item-description form-control"
-                        placeholder="Item Description"
-                        required
-                        value="${escapeHtml(desc)}">
+                    <input type="text" class="item-description form-control" placeholder="Item Description" required value="${escapeHtml(desc)}">
                 </div>
 
                 <div class="col-md-6">
                     <label>Specification</label>
-                    <textarea
-                        class="item-specification form-control"
-                        placeholder="Item Specification"
-                    >${escapeHtml(spec)}</textarea>
+                    <textarea class="item-specification form-control" placeholder="Item Specification">${escapeHtml(spec)}</textarea>
                 </div>
             </div>
 
             <div class="row mt-2">
                 <div class="col-md-6">
                     <label>Quantity</label>
-                    <input
-                        type="number"
-                        step="0.01"
-                        min="0"
-                        class="item-quantity form-control"
-                        placeholder="Item Quantity"
-                        required
-                        value="${escapeHtml(quantity)}">
+                    <input type="number" step="0.01" min="0" class="item-quantity form-control" placeholder="Item Quantity" required value="${escapeHtml(quantity)}">
                 </div>
 
                 <div class="col-md-6">
@@ -179,62 +160,34 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="row mt-2">
                 <div class="col-md-3">
                     <label>Unit Price</label>
-                    <input
-                        type="number"
-                        step="0.01"
-                        min="0"
-                        class="unit-price form-control"
-                        value="${escapeHtml(unitPrice)}">
+                    <input type="number" step="0.01" min="0" class="unit-price form-control" value="${escapeHtml(unitPrice)}">
                 </div>
 
                 <div class="col-md-3">
                     <label>Discount</label>
-                    <input
-                        type="number"
-                        step="0.01"
-                        min="0"
-                        class="item-discount form-control"
-                        value="${escapeHtml(discountAmount)}">
+                    <input type="number" step="0.01" min="0" class="item-discount form-control" value="${escapeHtml(discountAmount)}">
                 </div>
 
                 <div class="col-md-3">
                     <label>Tax</label>
-                    <input
-                        type="number"
-                        step="0.01"
-                        min="0"
-                        class="item-tax form-control"
-                        value="${escapeHtml(taxAmount)}">
+                    <input type="number" step="0.01" min="0" class="item-tax form-control" value="${escapeHtml(taxAmount)}">
                 </div>
 
                 <div class="col-md-3">
                     <label>Total Price</label>
-                    <input
-                        type="number"
-                        step="0.01"
-                        class="item-total-price form-control"
-                        value="0"
-                        readonly>
+                    <input type="number" step="0.01" class="item-total-price form-control" value="0" readonly>
                 </div>
             </div>
 
             <div class="row mt-2">
                 <div class="col-md-6">
                     <label>Delivery Days</label>
-                    <input
-                        type="number"
-                        min="0"
-                        class="delivery-days form-control"
-                        placeholder="Delivery Days"
-                        value="${escapeHtml(deliveryDays)}">
+                    <input type="number" min="0" class="delivery-days form-control" placeholder="Delivery Days" value="${escapeHtml(deliveryDays)}">
                 </div>
 
                 <div class="col-md-6">
                     <label>Notes</label>
-                    <textarea
-                        class="note form-control"
-                        placeholder="Note"
-                    >${escapeHtml(note)}</textarea>
+                    <textarea class="note form-control" placeholder="Note">${escapeHtml(note)}</textarea>
                 </div>
             </div>
         `;
@@ -290,45 +243,24 @@ document.addEventListener("DOMContentLoaded", () => {
         let taxAmount = 0;
 
         itemRows.forEach(row => {
-            const quantity =
-                parseFloat(row.querySelector(".item-quantity")?.value) || 0;
-
-            const unitPrice =
-                parseFloat(row.querySelector(".unit-price")?.value) || 0;
-
-            const discount =
-                parseFloat(row.querySelector(".item-discount")?.value) || 0;
-
-            const tax =
-                parseFloat(row.querySelector(".item-tax")?.value) || 0;
+            const quantity = parseFloat(row.querySelector(".item-quantity")?.value) || 0;
+            const unitPrice = parseFloat(row.querySelector(".unit-price")?.value) || 0;
+            const discount = parseFloat(row.querySelector(".item-discount")?.value) || 0;
+            const tax = parseFloat(row.querySelector(".item-tax")?.value) || 0;
 
             subtotal += quantity * unitPrice;
             discountAmount += discount;
             taxAmount += tax;
         });
 
-        const shippingCost =
-            parseFloat(
-                document.getElementById("shipping-cost")?.value
-            ) || 0;
+        const shippingCost = parseFloat(document.getElementById("shipping-cost")?.value) || 0;
 
-        const grandTotal =
-            subtotal -
-            discountAmount +
-            taxAmount +
-            shippingCost;
+        const grandTotal = subtotal - discountAmount + taxAmount + shippingCost;
 
-        const subtotalElement =
-            document.getElementById("quotation-subtotal");
-
-        const discountElement =
-            document.getElementById("quotation-discount");
-
-        const taxElement =
-            document.getElementById("quotation-tax");
-
-        const grandTotalElement =
-            document.getElementById("quotation-grand-total");
+        const subtotalElement = document.getElementById("quotation-subtotal");
+        const discountElement = document.getElementById("quotation-discount");
+        const taxElement = document.getElementById("quotation-tax");
+        const grandTotalElement = document.getElementById("quotation-grand-total");
 
         if (subtotalElement) {
             subtotalElement.value = subtotal.toFixed(2);
@@ -360,11 +292,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         tabContent.innerHTML = `
             <div class="m-1">
-                <button type="button"
-                        class="btn btn-primary"
-                        id="add-items">
-                    Add Items
-                </button>
+                <button type="button" class="btn btn-primary" id="add-items">Add Items</button>
             </div>
 
             <form class="form-group" id="quotation-form">
@@ -385,11 +313,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         <div class="row m-2">
                             <div class="col-md-12">
                                 <label>Project ID</label>
-                                <input
-                                    type="number"
-                                    class="form-control"
-                                    id="project-id"
-                                    placeholder="Project ID">
+                                <input type="number" class="form-control" id="project-id" placeholder="Project ID">
                             </div>
                         </div>
 
@@ -397,21 +321,12 @@ document.addEventListener("DOMContentLoaded", () => {
                         <div class="row m-2">
                             <div class="col-md-6">
                                 <label>Quotation Title</label>
-                                <input
-                                    type="text"
-                                    class="form-control"
-                                    id="quotation-title"
-                                    placeholder="Quotation Title"
-                                    required>
+                                <input type="text" class="form-control" id="quotation-title" placeholder="Quotation Title" required>
                             </div>
 
                             <div class="col-md-6">
                                 <label>Description</label>
-                                <textarea
-                                    class="form-control"
-                                    id="quotation-description"
-                                    placeholder="Quotation Description"
-                                ></textarea>
+                                <textarea class="form-control" id="quotation-description" placeholder="Quotation Description"></textarea>
                             </div>
                         </div>
 
@@ -419,20 +334,12 @@ document.addEventListener("DOMContentLoaded", () => {
                         <div class="row m-2">
                             <div class="col-md-6">
                                 <label>Quotation Date</label>
-                                <input
-                                    type="date"
-                                    class="form-control"
-                                    id="quotation-date"
-                                    value="${today}"
-                                    required>
+                                <input type="date" class="form-control" id="quotation-date" value="${today}" required>
                             </div>
 
                             <div class="col-md-6">
                                 <label>Valid Until</label>
-                                <input
-                                    type="date"
-                                    class="form-control"
-                                    id="quotation-deadline">
+                                <input type="date" class="form-control" id="quotation-deadline">
                             </div>
                         </div>
 
@@ -458,61 +365,42 @@ document.addEventListener("DOMContentLoaded", () => {
                         <div class="row m-2 border-top pt-3">
                             <div class="col-md-6">
                                 <label>Subtotal</label>
-                                <input
-                                    type="number"
-                                    step="0.01"
-                                    class="form-control"
-                                    id="quotation-subtotal"
-                                    value="0"
-                                    readonly>
+                                <input type="number" step="0.01" class="form-control" id="quotation-subtotal" value="0" readonly>
                             </div>
 
                             <div class="col-md-6">
                                 <label>Discount Amount</label>
-                                <input
-                                    type="number"
-                                    step="0.01"
-                                    class="form-control"
-                                    id="quotation-discount"
-                                    value="0"
-                                    readonly>
+                                <input type="number" step="0.01" class="form-control" id="quotation-discount" value="0" readonly>
                             </div>
                         </div>
 
                         <div class="row m-2">
                             <div class="col-md-6">
                                 <label>Tax Amount</label>
-                                <input
-                                    type="number"
-                                    step="0.01"
-                                    class="form-control"
-                                    id="quotation-tax"
-                                    value="0"
-                                    readonly>
+                                <input type="number" step="0.01" class="form-control" id="quotation-tax" value="0" readonly>
                             </div>
 
                             <div class="col-md-6">
                                 <label>Shipping Cost</label>
-                                <input
-                                    type="number"
-                                    step="0.01"
-                                    min="0"
-                                    class="form-control"
-                                    id="shipping-cost"
-                                    value="0">
+                                <input type="number" step="0.01" min="0" class="form-control" id="shipping-cost" value="0">
                             </div>
                         </div>
 
                         <div class="row m-2">
-                            <div class="col-md-12">
+                            <div class="col-md-6">
                                 <label>Grand Total</label>
-                                <input
-                                    type="number"
-                                    step="0.01"
-                                    class="form-control"
-                                    id="quotation-grand-total"
-                                    value="0"
-                                    readonly>
+                                <input type="number" step="0.01" class="form-control" id="quotation-grand-total" value="0" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label>Currency</label>
+                                <select class="form-control" id="currency" min="0" step="any" required>
+                                    <option value="">Currency</option>
+                                    <option value="USD">Dollar US</option>
+                                    <option value="HKD">Dollar Hongkong</option>
+                                    <option value="SGD">Dollar Singapura</option>
+                                    <option value="IDR">Rupiah Indonesia</option>
+                                    <option value="CNY">Renminbi Tiongkok</option>
+                                </select>
                             </div>
                         </div>
 
@@ -520,44 +408,28 @@ document.addEventListener("DOMContentLoaded", () => {
                         <div class="row m-2">
                             <div class="col-md-12">
                                 <label>Payment Terms</label>
-                                <textarea
-                                    class="form-control"
-                                    id="payment-terms"
-                                    placeholder="Payment Terms"
-                                ></textarea>
+                                <textarea class="form-control" id="payment-terms" placeholder="Payment Terms"></textarea>
                             </div>
                         </div>
 
                         <div class="row m-2">
                             <div class="col-md-12">
                                 <label>Delivery Terms</label>
-                                <textarea
-                                    class="form-control"
-                                    id="delivery-terms"
-                                    placeholder="Delivery Terms"
-                                ></textarea>
+                                <textarea class="form-control" id="delivery-terms" placeholder="Delivery Terms"></textarea>
                             </div>
                         </div>
 
                         <div class="row m-2">
                             <div class="col-md-12">
                                 <label>Warranty Terms</label>
-                                <textarea
-                                    class="form-control"
-                                    id="warranty-terms"
-                                    placeholder="Warranty Terms"
-                                ></textarea>
+                                <textarea class="form-control" id="warranty-terms" placeholder="Warranty Terms"></textarea>
                             </div>
                         </div>
 
                         <div class="row m-2">
                             <div class="col-md-12">
                                 <label>Notes</label>
-                                <textarea
-                                    class="form-control"
-                                    id="quotation-notes"
-                                    placeholder="Quotation Notes"
-                                ></textarea>
+                                <textarea class="form-control" id="quotation-notes" placeholder="Quotation Notes"></textarea>
                             </div>
                         </div>
 
@@ -568,20 +440,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 <!-- Items -->
                 <div class="row m-2">
                     <div class="col-md-12">
-                        <div id="item-form"
-                             style="max-height:400px;overflow-y:auto;">
-                        </div>
+                        <div id="item-form" style="max-height:400px;overflow-y:auto;"></div>
                     </div>
                 </div>
 
                 <!-- Submit -->
                 <div class="row m-2">
                     <div class="col-md-12 d-flex justify-content-center">
-                        <button
-                            type="submit"
-                            class="btn btn-primary">
-                            Save
-                        </button>
+                        <button type="submit" class="btn btn-primary">Save</button>
                     </div>
                 </div>
             </form>
@@ -612,33 +478,23 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             try {
-                const detail = await fetchClientRfqDetail(
-                    rfqSelect.value
-                );
+                const detail = await fetchClientRfqDetail(rfqSelect.value);
 
                 const rfqDetail = detail.rfq;
                 const rfqItems = detail.rfqItems || [];
 
-                document.getElementById("quotation-title").value =
-                    rfqDetail.title || "";
-
-                document.getElementById("quotation-description").value =
-                    rfqDetail.description || "";
+                document.getElementById("quotation-title").value = rfqDetail.title || "";
+                document.getElementById("quotation-description").value = rfqDetail.description || "";
 
                 if (rfqDetail.submission_deadline) {
-                    const date = new Date(
-                        rfqDetail.submission_deadline
-                    ).toLocaleDateString("en-CA");
+                    const date = new Date(rfqDetail.submission_deadline).toLocaleDateString("en-CA");
 
-                    document.getElementById(
-                        "quotation-deadline"
-                    ).value = date;
+                    document.getElementById("quotation-deadline").value = date;
                 }
 
                 // Project dari RFQ jika tersedia
                 if (rfqDetail.project_id) {
-                    document.getElementById("project-id").value =
-                        rfqDetail.project_id;
+                    document.getElementById("project-id").value = rfqDetail.project_id;
                 }
 
                 // Clear existing items
@@ -646,10 +502,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 no = 1;
 
                 for (const item of rfqItems) {
-                    const deliveryDays =
-                        calculateDeliveryDays(
-                            item.requested_delivery_date
-                        );
+                    const deliveryDays = calculateDeliveryDays(item.requested_delivery_date);
 
                     const element = CreateElementHTML(
                         item.item_id ?? "",
@@ -685,141 +538,56 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         // Submit quotation
-        const quotationForm =
-            document.getElementById("quotation-form");
+        const quotationForm = document.getElementById("quotation-form");
 
         quotationForm.addEventListener("submit", async (e) => {
             e.preventDefault();
 
             const quotationData = {
                 client_id: getClientIdFromUrl(),
-
-                client_rfq_id:
-                    document.getElementById("rfq-id").value || null,
-
-                project_id:
-                    document.getElementById("project-id").value || null,
-
-                quotation_date:
-                    document.getElementById("quotation-date").value,
-
-                valid_until:
-                    document.getElementById("quotation-deadline").value ||
-                    null,
-
-                title:
-                    document.getElementById("quotation-title").value,
-
-                description:
-                    document.getElementById("quotation-description").value,
-
-                subtotal:
-                    parseFloat(
-                        document.getElementById("quotation-subtotal").value
-                    ) || 0,
-
-                discount_amount:
-                    parseFloat(
-                        document.getElementById("quotation-discount").value
-                    ) || 0,
-
-                tax_amount:
-                    parseFloat(
-                        document.getElementById("quotation-tax").value
-                    ) || 0,
-
-                shipping_cost:
-                    parseFloat(
-                        document.getElementById("shipping-cost").value
-                    ) || 0,
-
-                grand_total:
-                    parseFloat(
-                        document.getElementById(
-                            "quotation-grand-total"
-                        ).value
-                    ) || 0,
-
-                payment_terms:
-                    document.getElementById("payment-terms").value,
-
-                delivery_terms:
-                    document.getElementById("delivery-terms").value,
-
-                warranty_terms:
-                    document.getElementById("warranty-terms").value,
-
-                notes:
-                    document.getElementById("quotation-notes").value,
-
-                status:
-                    document.getElementById("quotation-status").value
+                client_rfq_id: document.getElementById("rfq-id").value || null,
+                project_id: document.getElementById("project-id").value || null,
+                quotation_date: document.getElementById("quotation-date").value,
+                valid_until: document.getElementById("quotation-deadline").value || null,
+                title: document.getElementById("quotation-title").value,
+                description: document.getElementById("quotation-description").value,
+                subtotal: parseFloat(document.getElementById("quotation-subtotal").value) || 0,
+                discount_amount: parseFloat(document.getElementById("quotation-discount").value) || 0,
+                tax_amount: parseFloat(document.getElementById("quotation-tax").value) || 0,
+                shipping_cost: parseFloat(document.getElementById("shipping-cost").value) || 0,
+                grand_total: parseFloat(document.getElementById("quotation-grand-total").value) || 0,
+                currency: document.getElementById("currency").value,
+                payment_terms: document.getElementById("payment-terms").value,
+                delivery_terms: document.getElementById("delivery-terms").value,
+                warranty_terms: document.getElementById("warranty-terms").value,
+                notes: document.getElementById("quotation-notes").value,
+                status: document.getElementById("quotation-status").value
             };
 
             const quotItem = [];
 
-            const itemRows =
-                itemForm.querySelectorAll(".quotation-row");
+            const itemRows = itemForm.querySelectorAll(".quotation-row");
 
             itemRows.forEach(row => {
-                const quantity =
-                    parseFloat(
-                        row.querySelector(".item-quantity").value
-                    ) || 0;
-
-                const unitPrice =
-                    parseFloat(
-                        row.querySelector(".unit-price").value
-                    ) || 0;
-
-                const discountAmount =
-                    parseFloat(
-                        row.querySelector(".item-discount").value
-                    ) || 0;
-
-                const taxAmount =
-                    parseFloat(
-                        row.querySelector(".item-tax").value
-                    ) || 0;
-
-                const totalPrice =
-                    parseFloat(
-                        row.querySelector(".item-total-price").value
-                    ) || 0;
+                const quantity = parseFloat(row.querySelector(".item-quantity").value) || 0;
+                const unitPrice = parseFloat(row.querySelector(".unit-price").value) || 0;
+                const discountAmount = parseFloat(row.querySelector(".item-discount").value) || 0;
+                const taxAmount = parseFloat(row.querySelector(".item-tax").value) || 0;
+                const totalPrice = parseFloat(row.querySelector(".item-total-price").value) || 0;
 
                 const item = {
-                    rfq_item_id:
-                        row.querySelector(".rfq-item-id").value || null,
-
-                    item_id:
-                        row.querySelector(".item-id").value || null,
-
-                    item_description:
-                        row.querySelector(".item-description").value,
-
-                    specification:
-                        row.querySelector(".item-specification").value,
-
+                    rfq_item_id: row.querySelector(".rfq-item-id").value || null,
+                    item_id: row.querySelector(".item-id").value || null,
+                    item_description: row.querySelector(".item-description").value,
+                    specification: row.querySelector(".item-specification").value,
                     quantity,
-
-                    unit:
-                        row.querySelector(".item-unit").value,
-
+                    unit: row.querySelector(".item-unit").value,
                     unit_price: unitPrice,
-
                     discount_amount: discountAmount,
-
                     tax_amount: taxAmount,
-
                     total_price: totalPrice,
-
-                    delivery_days:
-                        parseInt(
-                            row.querySelector(".delivery-days").value
-                        ) || null,
-
-                    notes:
-                        row.querySelector(".note").value
+                    delivery_days: parseInt(row.querySelector(".delivery-days").value) || null,
+                    notes:row.querySelector(".note").value
                 };
 
                 quotItem.push(item);
@@ -841,17 +609,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (response.success) {
                     window.location.reload();
                 } else {
-                    alert(
-                        response.message ||
-                        "Failed to create quotation."
-                    );
+                    alert(response.message || "Failed to create quotation.");
                 }
 
             } catch (err) {
                 console.error(err);
-                alert(
-                    err?.message ||
-                    "Failed to create quotation."
+                alert(err?.message || "Failed to create quotation."
                 );
             }
         });

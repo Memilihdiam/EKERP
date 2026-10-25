@@ -296,6 +296,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
 
                 <div class="row m-2">
+                    <div class="col-12">
+                        <label>Currency</label>
+                        <select class="form-control" id="currency" min="0" step="any" required>
+                            <option value="">Currency</option>
+                            <option value="USD">Dollar US</option>
+                            <option value="HKD">Dollar Hongkong</option>
+                            <option value="SGD">Dollar Singapura</option>
+                            <option value="IDR">Rupiah Indonesia</option>
+                            <option value="CNY">Renminbi Tiongkok</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row m-2">
                     <div class="col-6">
                         <select class="form-control" id="status">
                             <option value="">Status</option>
@@ -348,6 +362,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const taxAmount = document.getElementById('tax-amount');
         const shippingCost = document.getElementById('shipping-cost');
         const grandTotal = document.getElementById('grand-total');
+        const currency = document.getElementById('currency');
         const itemContent = document.getElementById('item-form');
         const termsConditions = document.getElementById('terms-and-conditions');
 
@@ -377,6 +392,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let quotOption = '';
         quotData.forEach(item => {
             quotOption += `<option value="${item.id}">${item.quotation_number}</option>`;
+            currency.value = item.currency;
         });
 
         quotIdSelect.innerHTML = `
@@ -406,8 +422,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     const element = renderItemInput(item.item_id ?? "", item.item_description ?? "", item.quantity ?? 0, item.unit ?? "", item.unit_price ?? 0, item.total_price ?? 0);
                     itemContent.append(element);
                 }
-
-                console.log(document.querySelector('.unit').value);
 
                 /*
                  * Hitung ulang:
@@ -444,6 +458,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 expected_delivery_date: expectedDeliveryDate.value,
                 tax_amount: taxAmount.value,
                 shipping_cost: shippingCost.value,
+                currency: currency.value,
                 status: status.value,
                 payment_status: paymentStatus.value,
                 terms_and_conditions: termsConditions.value

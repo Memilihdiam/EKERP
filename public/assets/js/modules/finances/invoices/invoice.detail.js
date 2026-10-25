@@ -14,7 +14,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const invoiceData = response.invoiceData;
         const invoiceItems = response.invoiceItems;
         const invoiceTermin = response.invoiceTermin;
-        console.log(response);
 
         const invoiceNumber = document.getElementById('invoice-number');
         const revisionNumber = document.getElementById('revision-number');

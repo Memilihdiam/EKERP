@@ -207,6 +207,7 @@ exports.addInvoice = async (invoiceData, invoiceItems = []) => {
                 discount_amount: rootInvoice.discount_amount,
                 shipping_cost: rootInvoice.shipping_cost,
                 grand_total: rootInvoice.grand_total,
+                currency: rootInvoice.currency,
                 issue_date: invoiceData.issue_date,
                 due_date: invoiceData.due_date,
                 status: invoiceData.status || 'DRAFT',

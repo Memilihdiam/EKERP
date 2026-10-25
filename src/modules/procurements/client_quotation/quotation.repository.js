@@ -30,7 +30,7 @@ exports.findQuotItem = async (quotId) => {
 exports.addQuotForRfq = async (quotData, connection = pool) => {
     const { 
         quotation_number, client_id, client_rfq_id, quotation_date, valid_until, title, description,
-        subtotal, discount_amount, tax_amount, shipping_cost, grand_total, payment_terms, delivery_terms,
+        subtotal, discount_amount, tax_amount, shipping_cost, grand_total, currency, payment_terms, delivery_terms,
         warranty_terms, notes, status, created_by
     } = quotData;
 
@@ -38,12 +38,12 @@ exports.addQuotForRfq = async (quotData, connection = pool) => {
         INSERT INTO client_quotations 
         (
             quotation_number, client_id, client_rfq_id, quotation_date, valid_until, title, description, 
-            subtotal, discount_amount, tax_amount, shipping_cost, grand_total, payment_terms, delivery_terms,
+            subtotal, discount_amount, tax_amount, shipping_cost, grand_total, currency, payment_terms, delivery_terms,
             warranty_terms, notes, status, created_by
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         `
-        const [rows] = await connection.execute(query, [quotation_number, client_id, client_rfq_id, quotation_date, valid_until, title, description, subtotal, discount_amount, tax_amount, shipping_cost, grand_total, payment_terms, delivery_terms, warranty_terms, notes, status, created_by])
+        const [rows] = await connection.execute(query, [quotation_number, client_id, client_rfq_id, quotation_date, valid_until, title, description, subtotal, discount_amount, tax_amount, shipping_cost, grand_total, currency, payment_terms, delivery_terms, warranty_terms, notes, status, created_by])
         return rows.insertId;
 }
 
