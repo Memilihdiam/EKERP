@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,7 @@
     <link href="/assets/bootstrap/css/bootstrap.min.css" rel="stylesheet">
     <link href="/assets/bootstrap/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
 </head>
+
 <body class="bg-light">
     <div class="d-flex">
         <div id="sidebar-display"></div>
@@ -15,41 +17,58 @@
             <div id="header-display"></div>
             <main id="p-2">
                 <div class="m-3">
-                    <div class="m-1">
-                        <div class="row g-3">
-                            <div class="col-6">
-                                <div class="input-group">
-                                    <div class="input-group-text"><i class="bi bi-search"></i></div>
-                                    <input type="text" id="search-input" class="form-control" id="autoSizingInputGroup" placeholder="Search...">
-                                </div>
-                            </div>
-                            <div class="col-3">
-                                <select id="input-status" class="dropdown form-control">
-                                    <option value="">SELECT STATUS</option>
-                                </select>
-                            </div>
-                            <div class="col-3 d-flex justify-content-end">
-                                <button class="btn btn-primary" onclick="window.location.href = './add-project.html'">Add Projects</button>
+                    <div id="display-total">
+                        <div class="d-flex justify-content-center">
+                            <div class="border">
+                                <h3>Projects Review</h3>
                             </div>
                         </div>
+                        <div class="m-2 d-flex justify-content-center">
+                            <div id="total-display" class="m-2"></div>
+                            <div id="draft-display" class="m-2"></div>
+                            <div id="on-run-display" class="m-2"></div>
+                            <div id="completed-display" class="m-2"></div>
+                            <div id="cancelled-display" class="m-2"></div>
+                        </div>
                     </div>
-                    <table class="table table-striped text-center">
-                        <thead class="fw-bold">
-                            <tr>
-                                <th>No</th>
-                                <th>Project Code</th>
-                                <th>Project Name</th>
-                                <th>Client Company</th>
-                                <th>Email</th>
-                                <th>Telephone Number</th>
-                                <th>Start Date</th>
-                                <th>End Date</th>
-                                <th>Contract Value</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody class="text-center" id="table-body"></tbody>
-                    </table>
+                </div>
+                <div class="d-flex justify-content-center">
+                    <div class="m-3 p-3 shadow-sm rounded">
+                        <div class="m-1">
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="input-group">
+                                        <div class="input-group-text"><i class="bi bi-search"></i></div>
+                                        <input type="text" id="search-input" class="form-control"
+                                            id="autoSizingInputGroup" placeholder="Search...">
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <select id="input-status" class="dropdown form-control">
+                                        <option value="">SELECT STATUS</option>
+                                    </select>
+                                </div>
+                                <div class="col-3 d-flex justify-content-end">
+                                    <button class="btn btn-primary"
+                                        onclick="window.location.href = './add-project.html'">Add Projects</button>
+                                </div>
+                            </div>
+                        </div>
+                        <table class="table table-striped text-center">
+                            <thead class="fw-bold">
+                                <tr>
+                                    <th>No</th>
+                                    <th>Project Code</th>
+                                    <th>Project Name</th>
+                                    <th>Client Company</th>
+                                    <th>Start Date</th>
+                                    <th>End Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-center" id="table-body"></tbody>
+                        </table>
+                    </div>
                 </div>
             </main>
         </div>
@@ -61,4 +80,5 @@
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
     <script src="/assets/bootstrap/js/bootstrap.min.js"></script>
 </body>
+
 </html>

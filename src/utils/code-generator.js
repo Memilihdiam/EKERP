@@ -19,4 +19,9 @@ const letterCode = async (letter_code, month, year, sequence) => {
     return `${sequencePadded}/${letter_code}/${romMonth}-${year}`;
 }
 
-module.exports = {letterCode, employeeCode, projectCodeGenerator};
+function teamCode(sequence){
+    const sequencePadded = String(sequence).padStart(3, '0');
+    return `Team-${sequencePadded}`;
+}
+
+module.exports = {letterCode, employeeCode, projectCodeGenerator, teamCode};

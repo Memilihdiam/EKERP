@@ -31,8 +31,20 @@ export const apiEndpoints = {
     // === PROJECT MANAGEMENTS ===
     // === Project ===
     addProject: '/api/projects/add',
+    addProjectPlan: '/api/projects/add/plan',
+    addProjectBudget: '/api/projects/add/budget',
+    addProjectMilestone: '/api/projects/add/milestone',
+    addProjectTask: '/api/projects/add/task',
     allProject: '/api/projects',
+    projectBudgets: (id) => `/api/projects/${id}/budgets`,
+    projectMilestones: (id) => `/api/projects/${id}/milestones`,
     detailProject: (id) => `/api/projects/${id}`,
+
+    // === PROJECT TEAMS ===
+    getAllTeams: '/api/teams',
+    getAllTeamsOff: '/api/teams/off',
+    getTeamDetail: (id) => `/api/teams/${id}`,
+    addTeam: '/api/teams/add/team',
     
     // === CLIENTS MANAGEMENTS ===
     // === Client ===

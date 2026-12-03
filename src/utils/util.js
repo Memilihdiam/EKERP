@@ -65,4 +65,8 @@ const statusList = [
     { name: 'Processed', value: 'PROCESSED', level: 5, modul: ['PURCHASE ORDERS'] },
 ]
 
-module.exports = { httpStatus, typeLetter, sourceType, invoiceSource, statusList };
+const approval_reference_type = {
+    projectBudget: 'PROJECT BUDGET'
+}
+
+module.exports = { httpStatus, typeLetter, sourceType, invoiceSource, statusList, approval_reference_type };

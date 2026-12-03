@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>teams</title>
+    <link rel="shortcut icon" href="/assets/images/company_icon.ico" type="image/x-icon">
+    <link href="/assets/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/assets/bootstrap/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        .card-detail{
+            width:850px;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="d-flex">
+        <div id="sidebar-display"></div>
+        <div class="flex-grow-1">
+            <div id="header-display"></div>
+            <main>
+                <div class="d-flex justify-content-center">
+                    <div class="m-2">
+                        <div class="row g-2">
+                            <div class="col-12">
+                                <div class="d-flex justify-content-center">
+                                    <div class="m-2 p-2 card card-detail shadow-sm">
+                                        <div class="text-center">
+                                            <h3 class="fs-2 fw-light text-primary">Team Detail</h3>
+                                            <span id="team-name" class="fs-4"></span>
+                                            <hr>
+                                        </div>
+                                        <div class="row g-1 text-center">
+                                            <div class="col-6">
+                                                <p><strong>Code: </strong><span id="team-code"></span></p>
+                                            </div>
+                                            <div class="col-6">
+                                                <p><strong>Leader: </strong><span id="team-leader"></span></p>
+                                            </div>
+                                        </div>
+                                        <div class="row g-1 text-center">
+                                            <div class="col-12">
+                                                <h5>Description</h5>
+                                                <p id="team-description" class="fs-4 fw-light fst-italic"></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <div class="card m-3 p-2">
+                                    <h3>Active Member</h3>
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Name</th>
+                                                <th>Role</th>
+                                                <th>Join Date</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="member-active"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="card m-3 p-2">
+                                    <h3>Member History</h3>
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Name</th>
+                                                <th>Leave Date</th>
+                                                <th>Team Now</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="member-history"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script type="module" src="/assets/js/shared/auth.js"></script>
+    <script type="module" src="/assets/js/layout/nav.js"></script>
+    <script type="module" src="/assets/js/layout/sidebar.js"></script>
+    <script type="module" src="/assets/js/modules/projects/teams/team.detail.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="/assets/bootstrap/js/bootstrap.min.js"></script>
+</body>
+</html>

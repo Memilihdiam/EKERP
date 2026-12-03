@@ -10,7 +10,7 @@ const { httpStatus } = require('../utils/util');
  */
 const redirectToCleanUrl = (req, res, next) => {
     if (req.path.endsWith('.html')) {
-        const cleanUrl = req.path.slice(0, -5); // Menghapus '.html'
+        const cleanUrl = req.originalUrl.replace('.html', ''); // Menghapus '.html'
         return res.redirect(301, cleanUrl);
     }
     next();

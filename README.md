@@ -1839,6 +1839,7 @@ CREATE TABLE project_tasks (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
 
     project_id BIGINT NOT NULL,
+    milestone_id BIGINT NOT NULL,
 
     parent_task_id BIGINT NULL,
 
@@ -1873,6 +1874,7 @@ CREATE TABLE project_tasks (
         ON UPDATE CURRENT_TIMESTAMP,
 
     FOREIGN KEY (project_id) REFERENCES projects(id),
+    FOREIGN KEY (milestone_id) REFERENCES project_milestones(id),
     FOREIGN KEY (parent_task_id) REFERENCES project_tasks(id),
     FOREIGN KEY (assigned_to) REFERENCES employees(id)
 );
@@ -1884,6 +1886,7 @@ CREATE TABLE project_milestones (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
 
     project_id BIGINT NOT NULL,
+    milestone_parent_id BIGINT NULL,
 
     milestone_name VARCHAR(255) NOT NULL,
 
@@ -1902,7 +1905,8 @@ CREATE TABLE project_milestones (
 
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 
-    FOREIGN KEY (project_id) REFERENCES projects(id)
+    FOREIGN KEY (project_id) REFERENCES projects(id),
+    FOREIGN KEY (milestone_parent_id) REFERENCES project_milestones(id)
 );
 ```
 
@@ -1915,8 +1919,8 @@ CREATE TABLE approvals (
 
     reference_id BIGINT NOT NULL,
 
-    approver_id BIGINT NOT NULL,
-
+    applyer_id BIGINT NOT NULL,
+    approver_id BIGINT DEFAULT NULL,
     approval_level INT DEFAULT 1,
 
     status ENUM(

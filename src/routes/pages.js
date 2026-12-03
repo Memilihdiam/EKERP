@@ -24,4 +24,9 @@ route.get('/clients/po-detail/:id', (req, res) => {
 route.get('/finances/invoices/invoice-detail/:id', (req, res) => {
     res.sendFile(path.join(__dirname, '../../public/pages/finances/invoices/invoice-detail.html'));
 })
+
+route.get('/projects/teams/team-detail/:id', (req, res) => {
+    res.sendFile(path.join(__dirname, '../../public/pages/projects/teams/team-detail.html'));
+})
+
 module.exports = route;

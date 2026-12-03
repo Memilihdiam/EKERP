@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,20 +8,290 @@
     <link rel="shortcut icon" href="/assets/images/company_icon.ico" type="image/x-icon">
     <link href="/assets/bootstrap/css/bootstrap.min.css" rel="stylesheet">
     <link href="/assets/bootstrap/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f5f7fb !important;
+            color: #344054;
+        }
+
+        main {
+            padding: 28px !important;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h3 {
+            font-size: 25px;
+            font-weight: 700;
+            color: #1d2939 !important;
+            margin-bottom: 5px;
+        }
+
+        .page-heading p {
+            color: #667085;
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+
+        .btn-back {
+            border-radius: 8px;
+            padding: 9px 16px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        #project-detail-content .card,
+        #details-tab {
+            border: 1px solid #eaecf0;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(16, 24, 40, 0.04);
+        }
+
+        .project-card {
+            overflow: hidden;
+        }
+
+        .project-card .card-body {
+            padding: 25px;
+        }
+
+        .project-info-item {
+            padding: 12px 15px;
+            background: #f9fafb;
+            border: 1px solid #f0f1f3;
+            border-radius: 9px;
+            margin-bottom: 12px;
+            min-height: 75px;
+        }
+
+        .project-info-item small {
+            display: block;
+            color: #667085;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .project-info-item strong {
+            color: #344054;
+            font-size: 14px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .project-status {
+            margin-top: 8px;
+        }
+
+        .project-status .badge {
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 11px;
+            letter-spacing: .3px;
+        }
+
+        .btn-add-plan {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        #details-tab {
+            margin-top: 25px !important;
+            overflow: hidden;
+        }
+
+        #details-tab .card-header {
+            background: #fff;
+            padding: 15px 20px 0;
+            border-bottom: 1px solid #eaecf0;
+        }
+
+        #project-tabs {
+            border-bottom: none;
+            gap: 8px;
+        }
+
+        #project-tabs .nav-link {
+            color: #667085;
+            border: none;
+            border-bottom: 3px solid transparent;
+            border-radius: 0;
+            padding: 12px 18px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        #project-tabs .nav-link.active {
+            color: #2563eb;
+            background: transparent;
+            border-bottom-color: #2563eb;
+        }
+
+        #details-tab .card-body {
+            padding: 25px;
+        }
+
+        #details-tab .card-title {
+            color: #1d2939;
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        #budget-details {
+            overflow-x: auto;
+        }
+
+        #budget-details table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        #budget-details table td {
+            padding: 16px;
+            border-bottom: 1px solid #eaecf0;
+            font-size: 13px;
+            color: #475467;
+            vertical-align: middle;
+        }
+
+        #budget-details table tr:first-child td {
+            background: #f9fafb;
+        }
+
+        #budget-details table td strong {
+            color: #344054;
+        }
+
+        .milestone-container {
+            border: 1px solid #eaecf0;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .milestone-row {
+            margin: 0 !important;
+            padding: 20px 24px !important;
+            min-height: 90px;
+            height: auto !important;
+            border-radius: 0 !important;
+            align-items: center;
+            transition: .2s ease;
+            cursor: pointer;
+            gap: 15px;
+        }
+
+        .milestone-row.bg-success {
+            background: #ecfdf3 !important;
+            color: #027a48 !important;
+        }
+
+        .milestone-row.bg-danger {
+            background: #fff4ed !important;
+            color: #c4320a !important;
+        }
+
+        .milestone-row p {
+            margin-bottom: 4px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .milestone-row p:first-child {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .milestone-row:hover {
+            filter: brightness(.97);
+        }
+
+        .milestone-tasks {
+            margin: 0 !important;
+            padding: 15px 24px;
+            border-top: 1px solid #eaecf0;
+            background: #fff;
+        }
+
+        .task-row {
+            padding: 13px 16px !important;
+            margin-bottom: 8px !important;
+            border: 1px solid #eaecf0;
+            background: #f9fafb !important;
+            border-radius: 8px !important;
+            font-size: 13px;
+        }
+
+        #loading-spinner {
+            padding: 60px 0;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 15px !important;
+            }
+
+            .page-heading {
+                align-items: flex-start !important;
+                gap: 15px;
+                flex-direction: column;
+            }
+
+            .page-heading h3 {
+                font-size: 21px;
+            }
+
+            .project-card .card-body,
+            #details-tab .card-body {
+                padding: 16px;
+            }
+
+            .milestone-row {
+                flex-direction: column;
+                align-items: flex-start !important;
+                padding: 16px !important;
+            }
+
+            .milestone-tasks {
+                padding: 12px;
+            }
+
+            #project-tabs .nav-link {
+                padding: 12px;
+                font-size: 13px;
+            }
+        }
+    </style>
 </head>
+
 <body class="bg-light">
     <div class="d-flex">
         <div id="sidebar-display"></div>
+
         <div class="flex-grow-1">
             <div id="header-display"></div>
             <main class="p-3">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h3 class="text-dark">Project Detail</h3>
-                    <a href="/pages/projects/project-list.html" class="btn btn-secondary">Back to Project List</a>
+                <div class="d-flex justify-content-between align-items-center page-heading">
+                    <div>
+                        <h3>Project Detail</h3>
+                        <p>View and manage your project information.</p>
+                    </div>
+
+                    <a href="/pages/projects/project-list.html" class="btn btn-outline-secondary btn-back">
+                        <i class="bi bi-arrow-left me-1"></i>
+                        Back to Project List
+                    </a>
                 </div>
 
                 <div id="project-detail-content">
-                    <!-- Loading Spinner -->
                     <div id="loading-spinner" class="text-center">
                         <div class="spinner-border text-primary" role="status">
                             <span class="visually-hidden">Loading...</span>
@@ -32,28 +303,26 @@
                     <div class="card-header">
                         <ul class="nav nav-tabs card-header-tabs" id="project-tabs" role="tablist">
                             <li class="nav-item" role="presentation">
-                                <button class="nav-link active" id="budget-tab" data-bs-toggle="tab" data-bs-target="#budget" type="button" role="tab" aria-controls="budget" aria-selected="true">Budget</button>
+                                <button class="nav-link active" id="budget-tab" data-bs-toggle="tab" data-bs-target="#budget" type="button" role="tab" aria-controls="budget" aria-selected="true"> 
+                                    <i class="bi bi-wallet2 me-2"></i> Budget
+                                </button>
                             </li>
                             <li class="nav-item" role="presentation">
-                                <button class="nav-link" id="tasks-tab" data-bs-toggle="tab" data-bs-target="#tasks" type="button" role="tab" aria-controls="tasks" aria-selected="false">Tasks</button>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link" id="milestones-tab" data-bs-toggle="tab" data-bs-target="#milestones" type="button" role="tab" aria-controls="milestones" aria-selected="false">Milestones</button>
+                                <button class="nav-link" id="milestones-tab" data-bs-toggle="tab" data-bs-target="#milestones" type="button" role="tab" aria-controls="milestones" aria-selected="false">
+                                    <i class="bi bi-flag me-2"></i>Milestones
+                                </button>
                             </li>
                         </ul>
                     </div>
+
                     <div class="card-body">
                         <div class="tab-content" id="project-tabs-content">
                             <div class="tab-pane fade show active" id="budget" role="tabpanel" aria-labelledby="budget-tab">
-                                <h5 class="card-title">Budget Details</h5>
+                                <h5 class="card-title"><i class="bi bi-cash-stack me-2 text-primary"></i>Budget Details</h5>
                                 <div id="budget-details"></div>
                             </div>
-                            <div class="tab-pane fade" id="tasks" role="tabpanel" aria-labelledby="tasks-tab">
-                                <h5 class="card-title">Task List</h5>
-                                <div id="tasks-details"></div>
-                            </div>
                             <div class="tab-pane fade" id="milestones" role="tabpanel" aria-labelledby="milestones-tab">
-                                <h5 class="card-title">Milestones</h5>
+                                <h5 class="card-title"><i class="bi bi-calendar-check me-2 text-primary"></i>Project Milestones</h5>
                                 <div id="milestones-details"></div>
                             </div>
                         </div>
@@ -65,7 +334,7 @@
     <script type="module" src="/assets/js/shared/auth.js"></script>
     <script type="module" src="/assets/js/layout/sidebar.js"></script>
     <script type="module" src="/assets/js/layout/nav.js"></script>
-    <script type="module" src="/assets/js/modules/projects/managements/project.detail.js"></script>
+    <script type="module" src="/assets/js/modules/projects/managements/project.detail.js"></script> 
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
     <script src="/assets/bootstrap/js/bootstrap.min.js"></script>
 </body>

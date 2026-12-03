@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects</title>
+    <link rel="shortcut icon" href="/assets/images/company_icon.ico" type="image/x-icon">
+    <link href="/assets/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/assets/bootstrap/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        #add-plan{
+            width:1500px;
+        }
+        #budget-display{
+            width:500px;
+            max-height:800px;
+            overflow-y:scroll;
+        }
+        #milestone-display{
+            width:1000px;
+            max-height:800px;
+            overflow-y:scroll;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="d-flex">
+        <div id="sidebar-display"></div>
+        <div class="flex-grow-1">
+            <div id="header-display"></div>
+            <main class="d-flex justify-content-center">
+                <div class="shadow-sm p-3 m-3">
+                    <h3 class="fw-bold fs-2">Add Plan</h3>
+                    <hr>
+                    <form id="add-plan">
+                        <section id="team-display"></section>
+                        <div class="d-flex">
+                            <section id="budget-display"></section>
+                            <section id="milestone-display"></section>
+                        </div>
+                        <div class="text-center">
+                            <button class="btn btn-primary">Add Plan</button>
+                        </div>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script type="module" src="/assets/js/shared/auth.js"></script>
+    <script type="module" src="/assets/js/layout/sidebar.js"></script>
+    <script type="module" src="/assets/js/layout/nav.js"></script>
+    <script type="module" src="/assets/js/modules/projects/managements/project.add.plan.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="/assets/bootstrap/js/bootstrap.min.js"></script>
+</body>
+</html>

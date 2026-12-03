@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
         {name: 'Dashboard', path: '/pages/dashboards/dashboard', icon: 'bi bi-grid'},
         {name: 'Employees', path: '/pages/hris/employees/employees-list.html', icon: 'bi bi-file-person'},
         {name: 'Projects', path: '/pages/projects/project-list', icon: 'bi bi-gear'},
+        {name: 'Teams', path: '/pages/projects/teams/team-list', icon: 'bi bi-microsoft-teams'},
         {name: 'Clients', path: '/pages/clients/client-list', icon: 'bi bi-people'},
         {name: 'Approvals', path: '/pages/cores/approvals/approval.html', icon: 'bi bi-file-earmark-check'}
     ];

@@ -1,4 +1,5 @@
 import { fetchAllProjects } from "./project.data.js";
+import { fetchReviewData } from "../../dashboards/dashboard.data.js";
 
 document.addEventListener('DOMContentLoaded', () => {
     const tableBody = document.getElementById('table-body');
@@ -12,9 +13,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 data.project_code.toLowerCase().includes(searchTerm) ||
                 data.project_name.toLowerCase().includes(searchTerm) ||
                 data.company_name.toLowerCase().includes(searchTerm) ||
-                data.company_email.toLowerCase().includes(searchTerm) ||
-                data.company_number.toLowerCase().includes(searchTerm) ||
-                data.contract_value.toLowerCase().includes(searchTerm) ||
                 data.status.toLowerCase().includes(searchTerm)
             );
         });
@@ -35,11 +33,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         <td>${item.project_code}</td>
                         <td>${item.project_name}</td>
                         <td>${item.company_name}</td>
-                        <td>${item.company_email}</td>
-                        <td>${item.company_number}</td>
                         <td>${new Date(item.start_date).toLocaleDateString('id-ID')}</td>
                         <td>${new Date(item.end_date).toLocaleDateString('id-ID')}</td>
-                        <td>${item.contract_value}</td>
                         <td>${item.status}</td>
                     </tr>
                 `;
@@ -53,6 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const data = await fetchAllProjects();
         storeData = data.projects;
         renderTableProjects(storeData);
+        renderProjectTotal();
     }
 
     tableBody.addEventListener('click', (e) => {
@@ -69,6 +65,39 @@ document.addEventListener('DOMContentLoaded', () => {
             window.location.href = `/pages/projects/project-detail/${projectId}`;
         }
     })
+
+    function renderDisplay(elementId, title, data, bgColor, icon){
+        const div = document.getElementById(`${elementId}`)
+        div.innerHTML = `
+            <div class="card border-0 shadow-sm rounded-3 h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <p class="text-muted small mb-2">${title} Projects</p>
+                            <h4 class="fw-bold mb-0">${data}</h4>
+                        </div>
+                        <div class="${bgColor} m-1 bg-opacity-10 text-secondary rounded-3 p-3">
+                            <i class="bi bi-${icon} fs-4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `
+
+        return div;
+    }
+
+    async function renderProjectTotal(){
+        const data = await fetchReviewData();
+        const projects = data.projects;
+        console.log(projects)
+
+        renderDisplay('total-display', 'TOTAL', projects.project_total, 'bg-primary', 'folder2-open');
+        renderDisplay('draft-display', 'DRAFT', projects.project_draft, 'bg-secondary', 'file-earmark-text');
+        renderDisplay('on-run-display', 'ON-RUN', projects.project_running, 'bg-warning', 'arrow-repeat');
+        renderDisplay('completed-display', 'COMPLETED', projects.project_completed, 'bg-success', 'check-circle');
+        renderDisplay('cancelled-display', 'CANCELLED', projects.project_cancelled, 'bg-danger', 'x-circle');
+    }
 
     initialRender();
 })
