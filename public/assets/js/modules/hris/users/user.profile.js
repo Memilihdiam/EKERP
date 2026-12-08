@@ -4,7 +4,7 @@ import { fetchUserData } from "./user.data.js";
 document.addEventListener('DOMContentLoaded', () => {
     const nameDisplay = document.querySelectorAll('.name-display');
     const positionDisplay = document.getElementById('position-display');
-    const photoProfileDisplay = document.getElementById('photo-profile-display');
+    const photoProfile = document.getElementById('photo-profile');
 
     async function renderCardProfile(){
         const userData = await fetchUserData();
@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         const userPhoto = apiEndpoints.employeePhotoProfile ?? '/assets/images/default_profile_image.png';
-        photoProfileDisplay.innerHTML = `<img src="${userPhoto}" width="80" height="80" class="d-flex rounded-circle me-2" aria-expanded="false">`;
+        photoProfile.innerHTML = `<img src="${userPhoto}" width="80" height="80" class="d-flex rounded-circle me-2" aria-expanded="false">`;
     }
 
     const buttons = document.querySelectorAll('.btn');

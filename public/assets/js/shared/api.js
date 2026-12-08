@@ -22,6 +22,7 @@ export const apiEndpoints = {
 
     // === File ===
     employeePhotoProfile: `/api/files/employees/profile-picture`,
+    updatePhotoProfile: (id) => `/api/files/employees/${id}/profile-picture`,
     
     // === HUMAN RESOURCE MANAGEMENT ===
     // === Employee ===
@@ -128,6 +129,22 @@ async function post(url, body) {
     }
 }
 
+async function postFile(url, data) {
+    const isFormData = data instanceof FormData;
+
+    const response = await fetch(url, {
+        method: 'POST',
+        headers: {
+            ...(isFormData ? {} : {
+                'Content-Type': 'application/json'
+            })
+        },
+        body: isFormData ? data : JSON.stringify(data)
+    });
+
+    return await response.json();
+}
+
 async function put(url, body) {
     try {
         const response = await fetch(url, {
@@ -152,4 +169,4 @@ async function put(url, body) {
     }
 }
 
-export { get, post, put };
+export { get, post, postFile, put };

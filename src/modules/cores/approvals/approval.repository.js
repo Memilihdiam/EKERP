@@ -38,3 +38,16 @@ exports.getClientProcurements = async () => {
     const [rows] = await pool.execute(query);
     return rows
 }
+
+exports.addApproval = async (approvalData, connection = pool) => {
+    const query = 'INSERT INTO approvals (reference_type, reference_id, applyer_id, notes) VALUES ?';
+
+    const values = approvalData.map(item => [
+        item.reference_type,
+        item.reference_id,
+        item.applyer_id,
+        item.notes
+    ])
+
+    await pool.query(query, [values]);
+}

@@ -1,4 +1,5 @@
 import { fetchUserData } from "../modules/hris/users/user.data.js";
+import { apiEndpoints } from "../shared/api.js";
 import { handleAuthError } from "../shared/handleError.js";
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -11,8 +12,9 @@ document.addEventListener('DOMContentLoaded', () => {
     async function render_header(){
         try {
             const userData = await fetchUserData();
-            const employer_image = userData.image_path ?? '/assets/images/default_profile_image.png';
+            // const employer_image = userData.image_path ?? '/assets/images/default_profile_image.png';
     
+            const employer_image = apiEndpoints.employeePhotoProfile ?? `/assets/images/default_profile_image.png`;
             const path = window.location.pathname;
             const pageName = path.split('/').filter(Boolean).pop();
             const currentPage = pageName.replace(/[-_]/g, ' ').toUpperCase();
